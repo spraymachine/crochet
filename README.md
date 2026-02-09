@@ -1,16 +1,60 @@
-# React + Vite
+# Cute Crochet Creations 🧶
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A playful, yarn-themed single-page website built with React, GSAP, and SVG animations.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- 🎨 Colorful, handmade aesthetic with soft pastel colors
+- ✨ Smooth GSAP animations throughout
+- 📱 Mobile-first responsive design
+- 🎭 Scroll-triggered animations
+- 🧵 SVG-driven illustrations and decorative elements
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React (Vite)
+- GSAP with ScrollTrigger
+- Pure CSS (no UI libraries)
+- Inline SVG illustrations
 
-## Expanding the ESLint configuration
+## Development
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm install
+npm run dev
+```
+
+## Deployment
+
+This project is configured for GitHub Pages deployment via GitHub Actions.
+
+### Setup Instructions
+
+1. **Enable GitHub Pages in your repository:**
+   - Go to your repository settings: `https://github.com/spraymachine/crochet/settings/pages`
+   - Under "Source", select **"GitHub Actions"**
+   - Save the changes
+
+2. **Push to trigger deployment:**
+   ```bash
+   git add .
+   git commit -m "Configure GitHub Pages deployment"
+   git push origin main
+   ```
+
+3. **View your site:**
+   - After the workflow completes, your site will be available at:
+   - `https://spraymachine.github.io/crochet/`
+
+The GitHub Actions workflow will automatically build and deploy your site whenever you push to the `main` branch.
+
+## Local Preview
+
+To preview the production build locally:
+
+```bash
+npm run build
+npm run preview
+```
+
+Note: Make sure to use the preview server, as the built files use the `/crochet/` base path for GitHub Pages.
