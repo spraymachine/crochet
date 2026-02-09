@@ -11,40 +11,51 @@ export default function Hero() {
   const subtitleRef = useRef(null);
 
   useEffect(() => {
-    const thread = threadRef.current;
-    if (!thread) return;
+    const ctx = gsap.context(() => {
+      const thread = threadRef.current;
+      if (thread) {
+        const length = thread.getTotalLength();
+        gsap.set(thread, {
+          strokeDasharray: length,
+          strokeDashoffset: length,
+        });
+        gsap.to(thread, {
+          strokeDashoffset: 0,
+          duration: 2,
+          delay: 0.3,
+          ease: 'power2.out',
+        });
+      }
 
-    // Thread drawing animation
-    const length = thread.getTotalLength();
-    gsap.set(thread, {
-      strokeDasharray: length,
-      strokeDashoffset: length,
-    });
-    gsap.to(thread, {
-      strokeDashoffset: 0,
-      duration: 2,
-      delay: 0.3,
-      ease: 'power2.out',
-    });
+      // CTA button entrance
+      gsap.fromTo(
+        ctaRef.current,
+        { opacity: 0, y: 30, scale: 0.8 },
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          duration: 0.8,
+          delay: 1.2,
+          ease: 'elastic.out(1, 0.5)',
+        }
+      );
 
-    // CTA button entrance
-    gsap.from(ctaRef.current, {
-      opacity: 0,
-      y: 30,
-      scale: 0.8,
-      duration: 0.8,
-      delay: 1.2,
-      ease: 'elastic.out(1, 0.5)',
-    });
+      // Subtitle entrance
+      gsap.fromTo(
+        subtitleRef.current,
+        { opacity: 0, y: 20 },
+        {
+          opacity: 0.7,
+          y: 0,
+          duration: 0.8,
+          delay: 0.9,
+          ease: 'power2.out',
+        }
+      );
+    }, sectionRef);
 
-    // Subtitle entrance
-    gsap.from(subtitleRef.current, {
-      opacity: 0,
-      y: 20,
-      duration: 0.8,
-      delay: 0.9,
-      ease: 'power2.out',
-    });
+    return () => ctx.revert();
   }, []);
 
   const handleCtaEnter = () => {
@@ -137,7 +148,7 @@ export default function Hero() {
             fontFamily: 'var(--font-body)',
             fontSize: '1.15rem',
             color: 'var(--warm-brown)',
-            opacity: 0.7,
+            opacity: 0,
             marginTop: 20,
             maxWidth: 420,
             marginLeft: 'auto',
@@ -170,6 +181,7 @@ export default function Hero() {
             gap: 10,
             transition: 'background 0.3s ease',
             willChange: 'transform',
+            opacity: 0,
           }}
         >
           <span>Browse Creations</span>
@@ -213,4 +225,3 @@ export default function Hero() {
     </section>
   );
 }
-
