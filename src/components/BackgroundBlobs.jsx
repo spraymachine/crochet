@@ -1,5 +1,8 @@
 import { useRef, useEffect } from 'react';
 import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const blobs = [
   {
@@ -33,26 +36,64 @@ const blobs = [
 ];
 
 export default function BackgroundBlobs() {
+  const containerRef = useRef(null);
   const blobRefs = useRef([]);
 
   useEffect(() => {
-    blobRefs.current.forEach((blob, i) => {
-      if (!blob) return;
-      gsap.to(blob, {
-        y: `+=${15 + i * 5}`,
-        x: `+=${8 + i * 3}`,
-        rotation: 5 + i * 2,
-        duration: 4 + i * 0.8,
-        repeat: -1,
-        yoyo: true,
-        ease: 'power1.inOut',
-        delay: i * 0.5,
+    const ctx = gsap.context(() => {
+      blobRefs.current.forEach((blob, i) => {
+        if (!blob) return;
+
+        // Start blobs scaled down and transparent
+        gsap.set(blob, { scale: 0.4, opacity: 0 });
+
+        // Scroll-triggered entrance: blobs bloom in with stagger
+        gsap.to(blob, {
+          scale: 1,
+          opacity: 0.25,
+          duration: 1.2 + i * 0.2,
+          ease: 'elastic.out(1, 0.6)',
+          delay: i * 0.15,
+          scrollTrigger: {
+            trigger: containerRef.current,
+            start: 'top 90%',
+            once: true,
+          },
+        });
+
+        // Scroll-linked parallax: blobs drift as user scrolls
+        gsap.to(blob, {
+          y: `+=${60 + i * 30}`,
+          x: `+=${(i % 2 === 0 ? 1 : -1) * (20 + i * 10)}`,
+          rotation: (i % 2 === 0 ? 1 : -1) * (10 + i * 5),
+          ease: 'none',
+          scrollTrigger: {
+            trigger: containerRef.current,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 1.5,
+          },
+        });
+
+        // Gentle ambient float (plays on top of scroll movement)
+        gsap.to(blob, {
+          yPercent: `+=${6 + i * 2}`,
+          xPercent: `+=${4 + i * 1.5}`,
+          duration: 4 + i * 0.8,
+          repeat: -1,
+          yoyo: true,
+          ease: 'power1.inOut',
+          delay: i * 0.5,
+        });
       });
-    });
+    }, containerRef);
+
+    return () => ctx.revert();
   }, []);
 
   return (
     <div
+      ref={containerRef}
       style={{
         position: 'absolute',
         inset: 0,
@@ -72,7 +113,8 @@ export default function BackgroundBlobs() {
             top: blob.y,
             width: `${blob.scale * 300}px`,
             height: `${blob.scale * 300}px`,
-            opacity: 0.25,
+            opacity: 0,
+            willChange: 'transform, opacity',
           }}
         >
           <path d={blob.d} fill={blob.color} />
@@ -81,4 +123,3 @@ export default function BackgroundBlobs() {
     </div>
   );
 }
-

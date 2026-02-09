@@ -111,17 +111,21 @@ export default function Contact() {
   const [submitted, setSubmitted] = useState(false);
 
   useScrollTrigger((gsapInstance) => {
-    gsapInstance.from(formRef.current, {
-      y: 50,
-      opacity: 0,
-      duration: 0.9,
-      ease: 'power2.out',
-      scrollTrigger: {
-        trigger: sectionRef.current,
-        start: 'top 75%',
-        once: true,
-      },
-    });
+    gsapInstance.fromTo(
+      formRef.current,
+      { y: 50, opacity: 0 },
+      {
+        y: 0,
+        opacity: 1,
+        duration: 0.9,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top 75%',
+          once: true,
+        },
+      }
+    );
   }, []);
 
   const handleSubmit = (e) => {

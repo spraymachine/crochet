@@ -53,23 +53,29 @@ export default function Gallery() {
   const gridRef = useRef(null);
   const sectionRef = useRef(null);
 
-  useScrollTrigger((gsap, ScrollTrigger) => {
+  useScrollTrigger((gsap) => {
     const cards = gridRef.current?.querySelectorAll('.crochet-card');
     if (!cards?.length) return;
 
-    gsap.from(cards, {
-      y: 60,
-      opacity: 0,
-      scale: 0.95,
-      stagger: 0.12,
-      duration: 0.8,
-      ease: 'power2.out',
-      scrollTrigger: {
-        trigger: gridRef.current,
-        start: 'top 85%',
-        once: true,
-      },
-    });
+    gsap.set(cards, { opacity: 1, y: 0, scale: 1 });
+
+    gsap.fromTo(
+      cards,
+      { y: 60, opacity: 0, scale: 0.95 },
+      {
+        y: 0,
+        opacity: 1,
+        scale: 1,
+        stagger: 0.12,
+        duration: 0.8,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: gridRef.current,
+          start: 'top 85%',
+          once: true,
+        },
+      }
+    );
   }, []);
 
   return (
