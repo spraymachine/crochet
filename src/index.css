@@ -1,0 +1,153 @@
+/* ============================================
+   Crochet Design System
+   ============================================ */
+
+:root {
+  /* Yarn Colors */
+  --coral: #FF6B6B;
+  --peach: #FFD6A5;
+  --mint: #A8E6CF;
+  --lavender: #CDB4DB;
+  --sky: #90DBF4;
+  --butter: #FFF3B0;
+  --cream: #FFF9F5;
+  --warm-brown: #8B6F47;
+  --soft-pink: #FFB7C5;
+
+  /* Typography */
+  --font-heading: 'Fredoka', cursive;
+  --font-body: 'Nunito', sans-serif;
+
+  /* Radius */
+  --radius-soft: 20px;
+  --radius-round: 30px;
+  --radius-pill: 50px;
+  --radius-circle: 50%;
+
+  /* Shadows */
+  --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.06);
+  --shadow-medium: 0 8px 30px rgba(0, 0, 0, 0.1);
+  --shadow-lifted: 0 12px 40px rgba(0, 0, 0, 0.12);
+
+  /* Spacing */
+  --section-padding: 80px 20px;
+  --container-max: 1100px;
+}
+
+/* ============================================
+   Reset & Base
+   ============================================ */
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--cream);
+  color: var(--warm-brown);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font-family: var(--font-heading);
+  cursor: pointer;
+  border: none;
+  outline: none;
+}
+
+input, textarea {
+  font-family: var(--font-body);
+  border: none;
+  outline: none;
+}
+
+/* ============================================
+   Utility
+   ============================================ */
+
+.container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 20px;
+  width: 100%;
+}
+
+.section {
+  padding: var(--section-padding);
+  position: relative;
+  overflow: hidden;
+}
+
+/* ============================================
+   Responsive breakpoints (mobile-first)
+   ============================================ */
+
+@media (min-width: 768px) {
+  :root {
+    --section-padding: 100px 40px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --section-padding: 120px 40px;
+  }
+}
+
+/* ============================================
+   Scrollbar Styling
+   ============================================ */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--lavender);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--coral);
+}
+
+/* ============================================
+   Selection
+   ============================================ */
+
+::selection {
+  background: var(--peach);
+  color: var(--warm-brown);
+}
